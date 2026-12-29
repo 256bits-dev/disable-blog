@@ -2,6 +2,7 @@
 
 namespace _256bits\DisableBlog\Tests;
 
+use _256bits\DisableBlog\AuthorSitemap;
 use _256bits\DisableBlog\PublicPages;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -92,5 +93,12 @@ final class PublicPagesTest extends TestCase {
 
 		$this->assertFalse( $query->is_404 );
 		$this->assertSame( array( 1 ), $query->posts );
+	}
+
+	public function test_removes_only_the_users_sitemap(): void {
+		$provider = new \stdClass();
+
+		$this->assertFalse( ( new AuthorSitemap() )->provider( $provider, 'users' ) );
+		$this->assertSame( $provider, ( new AuthorSitemap() )->provider( $provider, 'posts' ) );
 	}
 }
