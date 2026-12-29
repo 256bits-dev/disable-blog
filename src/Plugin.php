@@ -1,0 +1,9 @@
+<?php
+
+namespace _256bits\DisableBlog;
+
+final class Plugin {
+
+	public function register(): void {
+	}
+}
