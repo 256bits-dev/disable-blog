@@ -6,5 +6,6 @@ final class Plugin {
 
 	public function register(): void {
 		( new ContentTypes() )->register();
+		( new PublicPages() )->register();
 	}
 }
