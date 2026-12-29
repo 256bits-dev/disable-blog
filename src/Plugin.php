@@ -11,5 +11,6 @@ final class Plugin {
 		( new Comments() )->register();
 		( new AdminScreens() )->register();
 		( new Endpoints() )->register();
+		( new RestApi() )->register();
 	}
 }
