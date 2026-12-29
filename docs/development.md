@@ -1,0 +1,60 @@
+# Development
+
+## Rules for the code
+
+- A function does one thing and stays as small as possible. Aim for 10 lines or fewer.
+- Everything lives in a namespaced class with one job.
+- Code that decides is kept apart from code that calls WordPress.
+- No settings, no database writes, and no Composer packages at runtime.
+- The plugin stays generic. Nothing about one site belongs here.
+
+## The parts
+
+`Plugin.php` creates each class and calls its `register()`, which only adds hooks.
+
+| Class | Its one job |
+| --- | --- |
+| `ContentTypes` | Hide posts, categories, tags, and post formats |
+| `PublicPages` | Answer 404 for blog pages and feeds |
+| `AuthorSitemap` | Remove the author sitemap |
+| `Comments` | Close comments and pings |
+| `AdminScreens` | Remove what is left of the blog in the admin |
+| `Endpoints` | Answer 404 for the blog's own scripts |
+| `RestApi` | Require a logged-in user |
+| `HeadLinks` | Remove links to feeds and the API |
+
+## Easy to get wrong
+
+- Hiding the `post` type is not enough, WordPress still answers its address. `PublicPages` is needed too.
+- Categories, tags, and post formats stay `publicly_queryable`. Without it WordPress ignores the address and shows the home page with a 200.
+- `is_home()` is also true for sitemaps. Use `is_posts_page`.
+- `set_404()` keeps the feed flag on, so it is cleared by hand.
+- The 404 runs before `redirect_canonical()`, which would show the author's login name.
+- Editor notes are stored as comments, so comment queries are left alone.
+
+## Tests
+
+The unit tests run without WordPress and need the PHP `mbstring` extension.
+
+```sh
+composer install
+composer test
+```
+
+`tests/check.sh` reads a real site as a visitor. The last three paths are optional.
+
+```sh
+tests/check.sh http://example.local /hello-world/ /category/uncategorized/ /author/someone/
+```
+
+Also check while logged in: edit and save a page, upload an image, and open the Dashboard.
+
+## Using it in a site
+
+This repository is the source. Sites keep a copy in `wp-content/plugins/256bits-disable-blog/`.
+
+```sh
+rsync -a --delete --exclude .git --exclude .gitignore --exclude vendor --exclude docs --exclude tests --exclude '.phpunit.cache' --exclude 'composer.*' --exclude phpunit.xml.dist ./ /path/to/site/wp-content/plugins/256bits-disable-blog/
+```
+
+`--delete` removes files in the site's copy that are not here, so never edit that copy directly.
