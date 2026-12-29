@@ -12,5 +12,6 @@ final class Plugin {
 		( new AdminScreens() )->register();
 		( new Endpoints() )->register();
 		( new RestApi() )->register();
+		( new HeadLinks() )->register();
 	}
 }
