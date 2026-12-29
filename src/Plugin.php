@@ -8,5 +8,6 @@ final class Plugin {
 		( new ContentTypes() )->register();
 		( new PublicPages() )->register();
 		( new AuthorSitemap() )->register();
+		( new Comments() )->register();
 	}
 }
