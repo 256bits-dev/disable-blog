@@ -10,5 +10,6 @@ final class Plugin {
 		( new AuthorSitemap() )->register();
 		( new Comments() )->register();
 		( new AdminScreens() )->register();
+		( new Endpoints() )->register();
 	}
 }
