@@ -9,5 +9,6 @@ final class Plugin {
 		( new PublicPages() )->register();
 		( new AuthorSitemap() )->register();
 		( new Comments() )->register();
+		( new AdminScreens() )->register();
 	}
 }

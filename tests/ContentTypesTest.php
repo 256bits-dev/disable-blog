@@ -2,6 +2,7 @@
 
 namespace _256bits\DisableBlog\Tests;
 
+use _256bits\DisableBlog\AdminScreens;
 use _256bits\DisableBlog\ContentTypes;
 use PHPUnit\Framework\TestCase;
 
@@ -38,5 +39,11 @@ final class ContentTypesTest extends TestCase {
 
 		$this->assertSame( $args, ( new ContentTypes() )->post_type( $args, 'page' ) );
 		$this->assertSame( $args, ( new ContentTypes() )->taxonomy( $args, 'nav_menu' ) );
+	}
+
+	public function test_drops_only_the_posts_column_from_users(): void {
+		$columns = array( 'username' => 'Username', 'posts' => 'Posts', 'role' => 'Role' );
+
+		$this->assertSame( array( 'username' => 'Username', 'role' => 'Role' ), ( new AdminScreens() )->user_columns( $columns ) );
 	}
 }
