@@ -31,6 +31,10 @@ final class ListsTest extends TestCase {
 			'latest posts'         => array( 'is_home', '', 'blog-disabled' ),
 			'home with posts only' => array( 'is_home', 'post', 'blog-disabled' ),
 			'home with a mix'      => array( 'is_home', array( 'post', 'event' ), array( 'event' ) ),
+			// WordPress leaves an empty list for ?s=&post_type[]=post.
+			'search'               => array( 'is_search', array(), array( 'page', 'event' ) ),
+			'search in any type'   => array( 'is_search', 'any', array( 'page', 'event' ) ),
+			'search in events'     => array( 'is_search', 'event', array( 'event' ) ),
 			'category'             => array( 'is_category', '', array( 'event' ) ),
 			'tag nobody else uses' => array( 'is_tag', '', 'blog-disabled' ),
 			'author'               => array( 'is_author', '', array( 'event' ) ),

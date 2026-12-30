@@ -17,18 +17,20 @@ final class MainQuery {
 			return;
 		}
 
-		$asked = array_diff( (array) $query->get( 'post_type' ), array( '', 'post' ) );
+		$asked = array_diff( (array) $query->get( 'post_type' ), array( '', 'any', 'post' ) );
 		$types = $asked ? $asked : $this->types( $query );
 
 		$query->set( 'post_type', $types ? array_values( $types ) : self::NOTHING );
 	}
 
 	private function lists_posts( \WP_Query $query ): bool {
-		return $query->is_home() || $query->is_category() || $query->is_tag() || $query->is_author();
+		return $query->is_home() || $query->is_search() || $query->is_category() || $query->is_tag() || $query->is_author();
 	}
 
 	private function types( \WP_Query $query ): array {
 		return match ( true ) {
+			// ?s=&post_type[]=post reaches this point with an empty type, which means "post".
+			$query->is_search()   => get_post_types( array( 'exclude_from_search' => false ) ),
 			$query->is_category() => $this->types_with( 'category' ),
 			$query->is_tag()      => $this->types_with( 'post_tag' ),
 			$query->is_author()   => get_post_types( array( 'public' => true, '_builtin' => false ) ),

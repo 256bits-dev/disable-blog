@@ -76,6 +76,7 @@ final class WP_Query {
 	public $is_page       = false;
 	public $is_posts_page = false;
 	public $is_404        = false;
+	public $is_search     = false;
 	public $posts         = array();
 	public $post;
 	public $post_count        = 0;
@@ -98,6 +99,10 @@ final class WP_Query {
 
 	public function is_main_query() {
 		return $this->is_main;
+	}
+
+	public function is_search() {
+		return $this->is_search;
 	}
 
 	public function is_home() {
