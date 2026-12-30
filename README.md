@@ -123,4 +123,4 @@ This plugin is proudly maintained and sponsored by [256bits.dev](https://256bits
 
 ## License
 
-[GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
+[GPLv2 or later](LICENSE)

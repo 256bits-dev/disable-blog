@@ -4,4 +4,4 @@
 
 set -eu
 
-git archive --format=zip --prefix=256bits-disable-blog/ --output="$2" "$1" 256bits-disable-blog.php src README.md readme.txt
+git archive --format=zip --prefix=256bits-disable-blog/ --output="$2" "$1" 256bits-disable-blog.php src README.md readme.txt LICENSE
