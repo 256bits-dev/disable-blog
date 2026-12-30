@@ -14,13 +14,22 @@
 
 | Class | Its one job |
 | --- | --- |
+| `Settings` | Read the constants from `wp-config.php` |
 | `ContentTypes` | Hide posts, categories, tags, and post formats |
 | `PublicPages` | Answer 404 for blog pages and feeds |
+| `MainQuery` | Keep posts out of the home page and of kept archives |
+| `Blocks` | Make blog blocks print nothing |
+| `Widgets` | Remove the blog widgets |
 | `AuthorSitemap` | Remove the author sitemap |
-| `Comments` | Close comments and pings |
-| `AdminScreens` | Remove what is left of the blog in the admin |
+| `AuthorLinks` | Remove links to author pages |
+| `Comments` | Close all comments |
+| `PostComments` | Close comments on posts only, when a site keeps comments |
+| `CommentScreens` | Remove the comment screens from the admin |
+| `Pings` | Stop pings, in and out |
+| `AdminScreens` | Remove what is left of posts in the admin |
 | `Endpoints` | Answer 404 for the blog's own scripts |
 | `RestApi` | Hide the blog's routes from visitors, so WordPress answers 404 |
+| `RestTypes` | Hide the post type itself, and comments on posts, from visitors |
 | `HeadLinks` | Remove links to feeds |
 
 ## Easy to get wrong
@@ -31,6 +40,8 @@
 - `set_404()` keeps the feed flag on, so it is cleared by hand.
 - The 404 runs before `redirect_canonical()`, which would show the author's login name.
 - Creating posts is denied only in the admin (`is_admin()`), because `post-new.php` ignores `show_ui`. Denying it everywhere would block the REST API for logged-in users too.
+- A category, tag, or author archive lists posts unless told otherwise, so `MainQuery` sets the types when a site keeps them.
+- An empty `post_type` means `post`. To find nothing, use a type that does not exist.
 - Editor notes are stored as comments, so comment queries are left alone.
 
 ## Tests
