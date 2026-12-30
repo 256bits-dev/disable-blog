@@ -99,6 +99,8 @@ build_jobs() {
 	add_get_jobs 404 /wp-json/wp/v2/users /wp-json/wp/v2/Users /wp-json/wp/v2/users/1 /wp-json/wp/v2/comments \
 		'/?rest_route=/wp/v2/users'
 	add_get_jobs 404 /wp-json/wp/v2/posts /wp-json/wp/v2/posts/1 /wp-json/wp/v2/categories /wp-json/wp/v2/tags
+	# WordPress' own answer for a type hidden from the REST API.
+	add_get_jobs 401 /wp-json/wp/v2/types/post
 	# The rest of the REST API stays open.
 	add_get_jobs 200 /wp-json/ /wp-json/wp/v2/pages /wp-json/wp/v2/media "/wp-json/oembed/1.0/embed?url=${base}/"
 	add_job POST '404|403' /xmlrpc.php

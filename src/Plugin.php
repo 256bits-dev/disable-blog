@@ -28,6 +28,7 @@ final class Plugin {
 		return array(
 			new Endpoints(),
 			new RestApi(),
+			new RestTypes(),
 		);
 	}
 

@@ -5,6 +5,7 @@ namespace _256bits\DisableBlog\Tests;
 use _256bits\DisableBlog\AuthorLinks;
 use _256bits\DisableBlog\Blocks;
 use _256bits\DisableBlog\MainQuery;
+use _256bits\DisableBlog\RestTypes;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -78,5 +79,17 @@ final class ListsTest extends TestCase {
 
 		$this->assertSame( array( 'title' => 'T', 'author_name' => 'Site', 'author_url' => 'https://example.test' ), $data );
 		$this->assertSame( array( 'edit' => 'e' ), ( new AuthorLinks() )->row_actions( array( 'edit' => 'e', 'view' => 'v' ) ) );
+	}
+
+	public function test_rest_types_follow_the_login(): void {
+		$GLOBALS['type_objects'] = array( 'post' => (object) array( 'show_in_rest' => true ), 'category' => (object) array( 'show_in_rest' => true ) );
+
+		$this->assertSame( 'kept', ( new RestTypes() )->update( 'kept' ) );
+		$this->assertFalse( $GLOBALS['type_objects']['post']->show_in_rest );
+		$this->assertFalse( $GLOBALS['type_objects']['category']->show_in_rest );
+
+		$GLOBALS['logged_in'] = true;
+		( new RestTypes() )->update( null );
+		$this->assertTrue( $GLOBALS['type_objects']['post']->show_in_rest );
 	}
 }
