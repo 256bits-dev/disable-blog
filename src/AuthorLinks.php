@@ -6,8 +6,13 @@ namespace _256bits\DisableBlog;
 final class AuthorLinks {
 
 	public function register(): void {
+		add_filter( 'author_link', array( $this, 'link' ) );
 		add_filter( 'oembed_response_data', array( $this, 'embed_data' ) );
 		add_filter( 'user_row_actions', array( $this, 'row_actions' ) );
+	}
+
+	public function link(): string {
+		return home_url( '/' );
 	}
 
 	// What WordPress sends for a page without an author.

@@ -33,6 +33,10 @@ function wp_get_post_parent_id( $post_id ) {
 	return $GLOBALS['parents'][ $post_id ] ?? 0;
 }
 
+function home_url( $path = '' ) {
+	return 'https://example.test' . $path;
+}
+
 function get_post_types_by_support( $feature ) {
 	return array( 'post', 'page' );
 }
