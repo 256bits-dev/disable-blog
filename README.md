@@ -29,15 +29,16 @@ flowchart TD
 - `xmlrpc.php`, `wp-trackback.php`, `wp-links-opml.php`, `wp-mail.php`, and `wp-comments-post.php`
 - The blogroll
 - The blog's REST API routes, for visitors who are not logged in: posts, categories, tags, comments, and users (authors)
-- Feed links in the page head
+- Feed links in the page head, and author links in embed data
+- Blog blocks and widgets, such as Latest Posts: the blocks print nothing, the widgets are removed
+- Pings to other sites when a post is published
 
-Pages, media, custom post types, editor notes, and the rest of the REST API keep working. Logged-in users keep the whole REST API, with their usual permissions. A home page that lists the latest posts stays up.
+Pages, media, custom post types, editor notes, and the rest of the REST API keep working. Logged-in users keep the whole REST API, with their usual permissions. A home page that lists the latest posts stays up, but empty.
 
 ## Before using it on a site
 
 - Anything that reads posts, categories, tags, comments, or users through the REST API as a visitor would stop working.
 - Apps that connect through XML-RPC would stop working.
 - Custom post types that use categories or tags lose those screens.
-- Blog blocks already placed on a page, such as Latest Posts, are not removed.
 
 [Development](docs/development.md) covers the code and the tests.
