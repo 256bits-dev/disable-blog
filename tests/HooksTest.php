@@ -26,7 +26,7 @@ final class HooksTest extends TestCase {
 			$this->assertSame( $priority, $GLOBALS['hooks'][ $hook ][0][1], $hook );
 		}
 
-		$this->assertSame( array( PHP_INT_MAX, 0 ), array_column( $GLOBALS['hooks']['init'], 1 ) );
+		$this->assertSame( array( 0, PHP_INT_MAX ), array_column( $GLOBALS['hooks']['init'], 1 ) );
 	}
 
 	public function test_type_filters_receive_the_name(): void {

@@ -5,13 +5,34 @@ namespace _256bits\DisableBlog;
 final class Plugin {
 
 	public function register(): void {
-		( new ContentTypes() )->register();
-		( new PublicPages() )->register();
-		( new AuthorSitemap() )->register();
-		( new Comments() )->register();
-		( new AdminScreens() )->register();
-		( new Endpoints() )->register();
-		( new RestApi() )->register();
-		( new HeadLinks() )->register();
+		foreach ( array_merge( $this->always(), $this->comments(), $this->authors() ) as $part ) {
+			$part->register();
+		}
+	}
+
+	private function always(): array {
+		return array_merge( $this->content(), $this->access(), array( new AdminScreens(), new HeadLinks() ) );
+	}
+
+	private function content(): array {
+		return array(
+			new ContentTypes(),
+			new PublicPages(),
+		);
+	}
+
+	private function access(): array {
+		return array(
+			new Endpoints(),
+			new RestApi(),
+		);
+	}
+
+	private function comments(): array {
+		return array( new Comments() );
+	}
+
+	private function authors(): array {
+		return array( new AuthorSitemap() );
 	}
 }
