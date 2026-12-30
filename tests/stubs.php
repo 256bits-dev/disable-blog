@@ -25,6 +25,39 @@ function is_user_logged_in() {
 	return $GLOBALS['logged_in'] ?? false;
 }
 
+function get_post_type( $post_id ) {
+	return $GLOBALS['types'][ $post_id ] ?? false;
+}
+
+function get_post_types_by_support( $feature ) {
+	return array( 'post', 'page' );
+}
+
+// Like core: posts are not public once ContentTypes has run.
+function get_post_types( $args = array() ) {
+	return isset( $args['_builtin'] ) ? array( 'event' => 'event' ) : array( 'page' => 'page', 'event' => 'event' );
+}
+
+function is_object_in_taxonomy( $type, $taxonomy ) {
+	return 'event' === $type && 'category' === $taxonomy;
+}
+
+function get_post_type_object( $name ) {
+	return $GLOBALS['type_objects'][ $name ] ?? null;
+}
+
+function get_taxonomy( $name ) {
+	return $GLOBALS['type_objects'][ $name ] ?? false;
+}
+
+function get_bloginfo( $field ) {
+	return 'Site';
+}
+
+function get_home_url() {
+	return 'https://example.test';
+}
+
 function is_admin() {
 	return $GLOBALS['is_admin'] ?? false;
 }
@@ -51,6 +84,25 @@ final class WP_Query {
 	public $queried_object_id = 0;
 	public $post_type         = '';
 	public $taxonomy          = '';
+
+	public $vars              = array();
+	public $is_main           = true;
+
+	public function get( $name ) {
+		return $this->vars[ $name ] ?? '';
+	}
+
+	public function set( $name, $value ) {
+		$this->vars[ $name ] = $value;
+	}
+
+	public function is_main_query() {
+		return $this->is_main;
+	}
+
+	public function is_home() {
+		return $this->is_home;
+	}
 
 	public function is_feed() {
 		return $this->is_feed;
