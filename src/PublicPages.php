@@ -25,7 +25,13 @@ final class PublicPages {
 			|| $query->is_trackback()
 			|| $query->is_singular( 'post' )
 			|| $query->is_posts_page
+			|| $this->is_post_attachment( $query )
 			|| $this->is_blog_archive( $query );
+	}
+
+	// The page of an image links to the post it is attached to.
+	private function is_post_attachment( \WP_Query $query ): bool {
+		return $query->is_attachment() && 'post' === get_post_type( wp_get_post_parent_id( $query->get_queried_object_id() ) );
 	}
 
 	private function is_blog_archive( \WP_Query $query ): bool {

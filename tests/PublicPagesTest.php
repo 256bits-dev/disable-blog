@@ -53,6 +53,19 @@ final class PublicPagesTest extends TestCase {
 		$this->assertFalse( ( new PublicPages() )->is_blog_content( $this->query( $props ) ) );
 	}
 
+	public function test_only_attachments_of_posts_are_blog_content(): void {
+		$GLOBALS['parents'] = array( 11 => 1, 12 => 2 );
+		$GLOBALS['types']   = array( 1 => 'post', 2 => 'page' );
+
+		foreach ( array( 11 => true, 12 => false, 13 => false ) as $id => $is_blog ) {
+			$query = $this->query( array( 'is_attachment' => true, 'queried_object_id' => $id ) );
+
+			$this->assertSame( $is_blog, ( new PublicPages() )->is_blog_content( $query ), (string) $id );
+		}
+
+		unset( $GLOBALS['parents'], $GLOBALS['types'] );
+	}
+
 	public function test_404_clears_the_feed_and_the_results(): void {
 		$post  = new \stdClass();
 		$query = $this->query(

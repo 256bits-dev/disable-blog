@@ -29,6 +29,10 @@ function get_post_type( $post_id ) {
 	return $GLOBALS['types'][ $post_id ] ?? false;
 }
 
+function wp_get_post_parent_id( $post_id ) {
+	return $GLOBALS['parents'][ $post_id ] ?? 0;
+}
+
 function get_post_types_by_support( $feature ) {
 	return array( 'post', 'page' );
 }
@@ -77,6 +81,7 @@ final class WP_Query {
 	public $is_posts_page = false;
 	public $is_404        = false;
 	public $is_search     = false;
+	public $is_attachment = false;
 	public $posts         = array();
 	public $post;
 	public $post_count        = 0;
@@ -103,6 +108,14 @@ final class WP_Query {
 
 	public function is_search() {
 		return $this->is_search;
+	}
+
+	public function is_attachment() {
+		return $this->is_attachment;
+	}
+
+	public function get_queried_object_id() {
+		return $this->queried_object_id;
 	}
 
 	public function is_home() {
