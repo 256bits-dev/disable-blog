@@ -35,9 +35,10 @@ final class HooksTest extends TestCase {
 	}
 
 	// remove_action() does nothing unless the priority matches core's.
-	public function test_removes_head_links_at_core_priorities(): void {
+	public function test_removes_core_actions_at_core_priorities(): void {
 		$this->assertSame(
 			array(
+				array( 'publish_post', '_publish_post_hook', 5 ),
 				array( 'wp_head', 'feed_links', 2 ),
 				array( 'wp_head', 'feed_links_extra', 3 ),
 				array( 'wp_head', 'rsd_link', 10 ),
