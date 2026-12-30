@@ -5,6 +5,7 @@ namespace _256bits\DisableBlog\Tests;
 use _256bits\DisableBlog\AuthorLinks;
 use _256bits\DisableBlog\Blocks;
 use _256bits\DisableBlog\Embeds;
+use _256bits\DisableBlog\Feeds;
 use _256bits\DisableBlog\MainQuery;
 use _256bits\DisableBlog\OldAddresses;
 use _256bits\DisableBlog\PostComments;
@@ -103,6 +104,17 @@ final class ListsTest extends TestCase {
 		$this->assertSame( array( 'title' => 'T', 'author_name' => 'Site', 'author_url' => 'https://example.test' ), $data );
 		$this->assertSame( 'https://example.test/', ( new AuthorLinks() )->link() );
 		$this->assertSame( array( 'edit' => 'e' ), ( new AuthorLinks() )->row_actions( array( 'edit' => 'e', 'view' => 'v' ) ) );
+	}
+
+	public function test_feeds_become_a_404_before_the_headers(): void {
+		$feed = (object) array( 'query_vars' => array( 'feed' => 'feed', 'name' => 'about' ) );
+		$page = (object) array( 'query_vars' => array( 'pagename' => 'about' ) );
+
+		( new Feeds() )->not_found( $feed );
+		( new Feeds() )->not_found( $page );
+
+		$this->assertSame( array( 'error' => '404' ), $feed->query_vars );
+		$this->assertSame( array( 'pagename' => 'about' ), $page->query_vars );
 	}
 
 	public function test_old_addresses_only_work_for_other_types(): void {

@@ -21,6 +21,7 @@ final class Plugin {
 			new ContentTypes( $this->settings ),
 			new PublicPages( $this->settings ),
 			new MainQuery(),
+			new Feeds(),
 			new OldAddresses(),
 			new Embeds(),
 			new Blocks( $this->settings ),
