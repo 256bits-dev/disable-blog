@@ -29,7 +29,7 @@ final class Plugin {
 	}
 
 	private function comments(): array {
-		return array( new Comments() );
+		return array( new Comments(), new CommentScreens() );
 	}
 
 	private function authors(): array {
