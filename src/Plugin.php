@@ -22,6 +22,7 @@ final class Plugin {
 			new PublicPages( $this->settings ),
 			new MainQuery(),
 			new OldAddresses(),
+			new Embeds(),
 			new Blocks( $this->settings ),
 			new Widgets( $this->settings ),
 		);

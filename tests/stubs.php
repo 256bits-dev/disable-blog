@@ -29,6 +29,10 @@ function get_post_type( $post_id ) {
 	return $GLOBALS['types'][ $post_id ] ?? false;
 }
 
+function url_to_postid( $url ) {
+	return $GLOBALS['urls'][ $url ] ?? 0;
+}
+
 function wp_get_post_parent_id( $post_id ) {
 	return $GLOBALS['parents'][ $post_id ] ?? 0;
 }

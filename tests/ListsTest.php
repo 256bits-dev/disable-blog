@@ -4,6 +4,7 @@ namespace _256bits\DisableBlog\Tests;
 
 use _256bits\DisableBlog\AuthorLinks;
 use _256bits\DisableBlog\Blocks;
+use _256bits\DisableBlog\Embeds;
 use _256bits\DisableBlog\MainQuery;
 use _256bits\DisableBlog\OldAddresses;
 use _256bits\DisableBlog\PostComments;
@@ -14,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 final class ListsTest extends TestCase {
 
 	protected function tearDown(): void {
-		unset( $GLOBALS['is_admin'], $GLOBALS['logged_in'], $GLOBALS['types'], $GLOBALS['type_objects'] );
+		unset( $GLOBALS['is_admin'], $GLOBALS['logged_in'], $GLOBALS['types'], $GLOBALS['urls'], $GLOBALS['type_objects'] );
 	}
 
 	private function type_after( string $flag, mixed $asked = '' ): mixed {
@@ -109,6 +110,17 @@ final class ListsTest extends TestCase {
 
 		$this->assertSame( 0, ( new OldAddresses() )->skip_posts( 1 ) );
 		$this->assertSame( 2, ( new OldAddresses() )->skip_posts( 2 ) );
+	}
+
+	public function test_only_embeds_of_own_posts_are_hidden(): void {
+		// Type 0 is what WordPress answers for "no id": the post being shown.
+		$GLOBALS['types'] = array( 0 => 'post', 1 => 'post', 2 => 'page' );
+		$GLOBALS['urls']  = array( 'https://example.test/hello/' => 1, 'https://example.test/about/' => 2 );
+		$embeds           = new Embeds();
+
+		$this->assertSame( '', $embeds->hide_posts( '<b>x</b>', 'https://example.test/hello/' ) );
+		$this->assertSame( '<b>x</b>', $embeds->hide_posts( '<b>x</b>', 'https://example.test/about/' ) );
+		$this->assertSame( '<b>x</b>', $embeds->hide_posts( '<b>x</b>', 'https://video.test/1' ) );
 	}
 
 	public function test_rest_types_follow_the_login(): void {
