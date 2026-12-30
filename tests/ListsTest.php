@@ -11,9 +11,10 @@ final class ListsTest extends TestCase {
 		unset( $GLOBALS['is_admin'], $GLOBALS['logged_in'], $GLOBALS['types'], $GLOBALS['type_objects'] );
 	}
 
-	public function test_embeds_do_not_link_to_an_author(): void {
+	public function test_embeds_and_user_rows_do_not_link_to_an_author(): void {
 		$data = ( new AuthorLinks() )->embed_data( array( 'title' => 'T', 'author_name' => 'joan', 'author_url' => 'https://example.test/author/joan/' ) );
 
 		$this->assertSame( array( 'title' => 'T', 'author_name' => 'Site', 'author_url' => 'https://example.test' ), $data );
+		$this->assertSame( array( 'edit' => 'e' ), ( new AuthorLinks() )->row_actions( array( 'edit' => 'e', 'view' => 'v' ) ) );
 	}
 }
