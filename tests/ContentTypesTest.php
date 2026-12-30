@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ContentTypesTest extends TestCase {
 
-	private const HIDDEN = array( 'public', 'show_ui', 'show_in_menu', 'show_in_nav_menus', 'show_in_admin_bar', 'show_in_rest' );
+	private const HIDDEN = array( 'public', 'show_ui', 'show_in_menu', 'show_in_nav_menus', 'show_in_admin_bar' );
 
 	public function test_hides_posts_and_denies_creating_them(): void {
 		$args = ( new ContentTypes() )->post_type( array( 'public' => true, 'capabilities' => array( 'edit_posts' => 'x' ) ), 'post' );
@@ -19,6 +19,14 @@ final class ContentTypesTest extends TestCase {
 
 		$this->assertTrue( $args['exclude_from_search'] );
 		$this->assertSame( array( 'edit_posts' => 'x', 'create_posts' => 'do_not_allow' ), $args['capabilities'] );
+	}
+
+	// RestApi hides the routes from visitors. Logged-in users keep them.
+	public function test_leaves_rest_support_alone(): void {
+		$args = array( 'show_in_rest' => true );
+
+		$this->assertTrue( ( new ContentTypes() )->post_type( $args, 'post' )['show_in_rest'] );
+		$this->assertTrue( ( new ContentTypes() )->taxonomy( $args, 'category' )['show_in_rest'] );
 	}
 
 	public function test_hides_blog_taxonomies_but_keeps_their_query_vars(): void {
