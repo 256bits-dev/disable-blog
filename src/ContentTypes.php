@@ -38,8 +38,10 @@ final class ContentTypes {
 		return array_merge( (array) $args, self::HIDDEN, array( 'publicly_queryable' => true ) );
 	}
 
-	// post-new.php does not check show_ui, so creating posts has to be denied too.
+	// post-new.php does not check show_ui, so creating posts is denied in the admin. The REST API still allows it.
 	private function capabilities( array $args ): array {
-		return array_merge( (array) ( $args['capabilities'] ?? array() ), array( 'create_posts' => 'do_not_allow' ) );
+		$denied = is_admin() ? array( 'create_posts' => 'do_not_allow' ) : array();
+
+		return array_merge( (array) ( $args['capabilities'] ?? array() ), $denied );
 	}
 }

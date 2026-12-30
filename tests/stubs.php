@@ -25,6 +25,10 @@ function is_user_logged_in() {
 	return $GLOBALS['logged_in'] ?? false;
 }
 
+function is_admin() {
+	return $GLOBALS['is_admin'] ?? false;
+}
+
 final class WP_Query {
 
 	public $is_feed       = false;

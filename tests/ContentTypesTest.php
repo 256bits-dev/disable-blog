@@ -10,7 +10,13 @@ final class ContentTypesTest extends TestCase {
 
 	private const HIDDEN = array( 'public', 'show_ui', 'show_in_menu', 'show_in_nav_menus', 'show_in_admin_bar' );
 
-	public function test_hides_posts_and_denies_creating_them(): void {
+	protected function tearDown(): void {
+		unset( $GLOBALS['is_admin'] );
+	}
+
+	public function test_hides_posts_and_denies_creating_them_in_the_admin(): void {
+		$GLOBALS['is_admin'] = true;
+
 		$args = ( new ContentTypes() )->post_type( array( 'public' => true, 'capabilities' => array( 'edit_posts' => 'x' ) ), 'post' );
 
 		foreach ( array_merge( self::HIDDEN, array( 'publicly_queryable' ) ) as $key ) {
@@ -19,6 +25,12 @@ final class ContentTypesTest extends TestCase {
 
 		$this->assertTrue( $args['exclude_from_search'] );
 		$this->assertSame( array( 'edit_posts' => 'x', 'create_posts' => 'do_not_allow' ), $args['capabilities'] );
+	}
+
+	public function test_allows_creating_posts_outside_the_admin(): void {
+		$args = ( new ContentTypes() )->post_type( array(), 'post' );
+
+		$this->assertSame( array(), $args['capabilities'] );
 	}
 
 	// RestApi hides the routes from visitors. Logged-in users keep them.
