@@ -91,4 +91,34 @@ Posts, feeds, and XML-RPC have no setting. They are always off.
 - Custom post types that use categories or tags lose them unless taxonomies are kept.
 - An RSS block that reads the site's own feed can show old titles for up to 12 hours, until its cache expires.
 
+## Support & Contributing
+
+### Issues
+If you encounter any bugs or have feature requests, please submit them via the [GitHub Issues tracker](https://github.com/neojp/disable-blog/issues).
+
+### Contributing
+Contributions are always welcome! Whether it's a bug fix, documentation improvement, or a new feature, feel free to submit a pull request on [GitHub](https://github.com/neojp/disable-blog/).
+
 [Development](docs/development.md) covers the code and the tests.
+
+### Donations
+If this plugin has helped you save time or improved your workflow, consider supporting its development:
+[https://ko-fi.com/neojp](https://ko-fi.com/neojp)
+
+## Changelog
+
+Each version and its changes are in the [releases](https://github.com/neojp/disable-blog/releases).
+
+## Author
+
+This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [joan.dev](https://joan.dev/)
+
+## Sponsored by
+
+[<img src="https://raw.githubusercontent.com/neojp/disable-blog/main/.wordpress-org/icon-256x256.png" alt="256bits" width="128" height="128">](https://256bits.dev/)
+
+This plugin is proudly maintained and sponsored by [256bits.dev](https://256bits.dev/)
+
+## License
+
+[GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)

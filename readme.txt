@@ -1,5 +1,6 @@
 === 256bits Disable Blog ===
 Contributors: neojp
+Donate link: https://ko-fi.com/neojp
 Tags: disable blog, disable comments, disable posts, disable feeds, rest api
 Requires at least: 6.1
 Tested up to: 7.2
@@ -13,6 +14,10 @@ Turns off posts, comments, feeds, and everything else around the blog. No settin
 == Description ==
 
 For sites that only have pages, or pages and custom post types. Activate the plugin and WordPress behaves as if it had no blog. Nothing is deleted or written to the database: deactivate it and everything comes back.
+
+= Plugin Homepage =
+
+[256bits Disable Blog on GitHub](https://github.com/neojp/disable-blog/)
 
 = What it turns off =
 
@@ -63,6 +68,18 @@ Only the blog's routes are closed, and only for visitors who are not logged in. 
 
 A block that reads the site's own feed can show old titles for up to 12 hours, until its cache expires.
 
+== Support & Contributing ==
+
+= Issues =
+If you encounter any bugs or have feature requests, please submit them via the [GitHub Issues tracker](https://github.com/neojp/disable-blog/issues).
+
+= Contributing =
+Contributions are always welcome! Whether it's a bug fix, documentation improvement, or a new feature, feel free to submit a pull request on [GitHub](https://github.com/neojp/disable-blog/).
+
+= Donations =
+If this plugin has helped you save time or improved your workflow, consider supporting its development:
+[https://ko-fi.com/neojp](https://ko-fi.com/neojp)
+
 == Changelog ==
 
 = 1.2.3 =
@@ -81,3 +98,11 @@ A block that reads the site's own feed can show old titles for up to 12 hours, u
 
 = 1.0.0 =
 * First version.
+
+== Author ==
+
+This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [joan.dev](https://joan.dev/)
+
+== Sponsored by ==
+
+This plugin is proudly maintained and sponsored by [256bits.dev](https://256bits.dev/)
