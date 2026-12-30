@@ -20,8 +20,8 @@
 | `Comments` | Close comments and pings |
 | `AdminScreens` | Remove what is left of the blog in the admin |
 | `Endpoints` | Answer 404 for the blog's own scripts |
-| `RestApi` | Require a logged-in user |
-| `HeadLinks` | Remove links to feeds and the API |
+| `RestApi` | Hide the blog's routes from visitors, so WordPress answers 404 |
+| `HeadLinks` | Remove links to feeds |
 
 ## Easy to get wrong
 
@@ -30,6 +30,7 @@
 - `is_home()` is also true for sitemaps. Use `is_posts_page`.
 - `set_404()` keeps the feed flag on, so it is cleared by hand.
 - The 404 runs before `redirect_canonical()`, which would show the author's login name.
+- Creating posts is denied only in the admin (`is_admin()`), because `post-new.php` ignores `show_ui`. Denying it everywhere would block the REST API for logged-in users too.
 - Editor notes are stored as comments, so comment queries are left alone.
 
 ## Tests
