@@ -5,6 +5,7 @@ namespace _256bits\DisableBlog\Tests;
 use _256bits\DisableBlog\AuthorLinks;
 use _256bits\DisableBlog\Blocks;
 use _256bits\DisableBlog\MainQuery;
+use _256bits\DisableBlog\OldAddresses;
 use _256bits\DisableBlog\PostComments;
 use _256bits\DisableBlog\RestTypes;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -101,6 +102,13 @@ final class ListsTest extends TestCase {
 		$this->assertSame( array( 'title' => 'T', 'author_name' => 'Site', 'author_url' => 'https://example.test' ), $data );
 		$this->assertSame( 'https://example.test/', ( new AuthorLinks() )->link() );
 		$this->assertSame( array( 'edit' => 'e' ), ( new AuthorLinks() )->row_actions( array( 'edit' => 'e', 'view' => 'v' ) ) );
+	}
+
+	public function test_old_addresses_only_work_for_other_types(): void {
+		$GLOBALS['types'] = array( 1 => 'post', 2 => 'event' );
+
+		$this->assertSame( 0, ( new OldAddresses() )->skip_posts( 1 ) );
+		$this->assertSame( 2, ( new OldAddresses() )->skip_posts( 2 ) );
 	}
 
 	public function test_rest_types_follow_the_login(): void {
