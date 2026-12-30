@@ -5,7 +5,7 @@ Tags: disable blog, disable comments, disable posts, disable feeds, rest api
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ If this plugin has helped you save time or improved your workflow, consider supp
 [https://ko-fi.com/neojp](https://ko-fi.com/neojp)
 
 == Changelog ==
+
+= 1.2.4 =
+* Added support, donation, author, and sponsor links.
 
 = 1.2.3 =
 * Tested with PHP 8.2, 8.4, and 8.6.
