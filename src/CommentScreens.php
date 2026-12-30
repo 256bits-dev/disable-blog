@@ -7,6 +7,7 @@ final class CommentScreens {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'remove_menus' ), PHP_INT_MAX );
 		add_action( 'load-edit-comments.php', array( $this, 'deny' ) );
+		add_action( 'load-options-discussion.php', array( $this, 'deny' ) );
 		add_action( 'admin_bar_menu', array( $this, 'remove_admin_bar_node' ), 999 );
 	}
 
