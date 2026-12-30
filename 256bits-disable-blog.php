@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 256bits Disable Blog
  * Description: Turns off the blog: posts, categories, tags, comments, feeds and the endpoints around them.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires PHP: 8.1
  * Author: 256bits
  * Author URI: https://256bits.dev/
