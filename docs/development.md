@@ -70,3 +70,22 @@ rsync -a --delete 256bits-disable-blog.php README.md src /path/to/site/wp-conten
 ```
 
 `--delete` removes files in the site's `src/` that are not here, so never edit that copy directly.
+
+## Releasing
+
+1. Change `Version` in `256bits-disable-blog.php`, and commit only that.
+2. Tag that commit and push both. The tag is the version with a `v`.
+
+```sh
+git tag v1.3.0
+git push origin main v1.3.0
+```
+
+```mermaid
+flowchart LR
+    T[Push a tag] --> U[Unit tests on<br/>PHP 8.1, 8.4 and 8.6] --> V{Tag matches<br/>the header?}
+    V -->|Yes| R[Release with notes<br/>and the install zip]
+    V -->|No| X[Nothing is published]
+```
+
+The notes are the commit messages since the previous version, so write those for people who use the plugin.
