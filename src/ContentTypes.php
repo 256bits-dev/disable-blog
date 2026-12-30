@@ -4,8 +4,6 @@ namespace _256bits\DisableBlog;
 
 final class ContentTypes {
 
-	private const TAXONOMIES = array( 'category', 'post_tag', 'post_format' );
-
 	private const HIDDEN = array(
 		'public'            => false,
 		'show_ui'           => false,
@@ -13,6 +11,8 @@ final class ContentTypes {
 		'show_in_nav_menus' => false,
 		'show_in_admin_bar' => false,
 	);
+
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
 
 	public function register(): void {
 		add_filter( 'register_post_type_args', array( $this, 'post_type' ), 10, 2 );
@@ -30,7 +30,7 @@ final class ContentTypes {
 	}
 
 	public function taxonomy( $args, $name ): array {
-		if ( ! in_array( $name, self::TAXONOMIES, true ) ) {
+		if ( ! in_array( $name, $this->settings->disabled_taxonomies(), true ) ) {
 			return (array) $args;
 		}
 

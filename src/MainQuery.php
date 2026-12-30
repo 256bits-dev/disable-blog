@@ -18,11 +18,28 @@ final class MainQuery {
 		}
 
 		$asked = array_diff( (array) $query->get( 'post_type' ), array( '', 'post' ) );
+		$types = $asked ? $asked : $this->types( $query );
 
-		$query->set( 'post_type', $asked ? array_values( $asked ) : self::NOTHING );
+		$query->set( 'post_type', $types ? array_values( $types ) : self::NOTHING );
 	}
 
 	private function lists_posts( \WP_Query $query ): bool {
-		return $query->is_home();
+		return $query->is_home() || $query->is_category() || $query->is_tag();
+	}
+
+	private function types( \WP_Query $query ): array {
+		return match ( true ) {
+			$query->is_category() => $this->types_with( 'category' ),
+			$query->is_tag()      => $this->types_with( 'post_tag' ),
+			default               => array(),
+		};
+	}
+
+	// ContentTypes makes posts non-public, so they are never in this list.
+	private function types_with( string $taxonomy ): array {
+		return array_filter(
+			get_post_types( array( 'public' => true ) ),
+			static fn( string $type ): bool => is_object_in_taxonomy( $type, $taxonomy )
+		);
 	}
 }

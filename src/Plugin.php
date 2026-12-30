@@ -18,8 +18,8 @@ final class Plugin {
 
 	private function content(): array {
 		return array(
-			new ContentTypes(),
-			new PublicPages(),
+			new ContentTypes( $this->settings ),
+			new PublicPages( $this->settings ),
 			new MainQuery(),
 			new Blocks( $this->settings ),
 			new Widgets( $this->settings ),
@@ -30,7 +30,7 @@ final class Plugin {
 		return array(
 			new Endpoints( $this->settings ),
 			new RestApi( $this->settings ),
-			new RestTypes(),
+			new RestTypes( $this->settings ),
 		);
 	}
 

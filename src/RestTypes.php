@@ -5,6 +5,8 @@ namespace _256bits\DisableBlog;
 // Hides the types themselves from visitors: /wp/v2/types/post, and comments left on posts.
 final class RestTypes {
 
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
+
 	public function register(): void {
 		// The first hook of a request where WordPress knows who is logged in.
 		add_filter( 'rest_pre_dispatch', array( $this, 'update' ), 0 );
@@ -19,6 +21,8 @@ final class RestTypes {
 	}
 
 	private function types(): array {
-		return array_filter( array( get_post_type_object( 'post' ), get_taxonomy( 'category' ), get_taxonomy( 'post_tag' ) ) );
+		$taxonomies = array_diff( $this->settings->disabled_taxonomies(), array( 'post_format' ) );
+
+		return array_filter( array( get_post_type_object( 'post' ), ...array_map( 'get_taxonomy', $taxonomies ) ) );
 	}
 }

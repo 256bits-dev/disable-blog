@@ -42,6 +42,6 @@ final class Blocks {
 	private function shows_disabled_terms( string $name, array $attrs ): bool {
 		$taxonomy = $attrs['taxonomy'] ?? $attrs['termQuery']['taxonomy'] ?? self::TERMS[ $name ];
 
-		return in_array( $taxonomy, array( 'category', 'post_tag' ), true );
+		return in_array( $taxonomy, $this->settings->disabled_taxonomies(), true );
 	}
 }

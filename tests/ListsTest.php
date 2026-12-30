@@ -31,6 +31,8 @@ final class ListsTest extends TestCase {
 			'latest posts'         => array( 'is_home', '', 'blog-disabled' ),
 			'home with posts only' => array( 'is_home', 'post', 'blog-disabled' ),
 			'home with a mix'      => array( 'is_home', array( 'post', 'event' ), array( 'event' ) ),
+			'category'             => array( 'is_category', '', array( 'event' ) ),
+			'tag nobody else uses' => array( 'is_tag', '', 'blog-disabled' ),
 			'page'                 => array( 'is_page', '', '' ),
 		);
 	}

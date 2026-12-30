@@ -26,7 +26,8 @@ final class RestApi {
 
 	private function blog_routes(): array {
 		return array_merge(
-			array( 'posts', 'categories', 'tags' ),
+			array( 'posts' ),
+			$this->settings->disable_taxonomies ? array( 'categories', 'tags' ) : array(),
 			$this->settings->disable_comments ? array( 'comments' ) : array(),
 			array( 'users' )
 		);

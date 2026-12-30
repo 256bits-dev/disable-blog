@@ -4,6 +4,8 @@ namespace _256bits\DisableBlog;
 
 final class PublicPages {
 
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
+
 	public function register(): void {
 		// Before redirect_canonical(), which would reveal the login name on /?author=1.
 		add_action( 'template_redirect', array( $this, 'block' ), 0 );
@@ -28,10 +30,9 @@ final class PublicPages {
 
 	private function is_blog_archive( \WP_Query $query ): bool {
 		return $query->is_date()
+			|| $query->is_tax( 'post_format' )
 			|| $query->is_author()
-			|| $query->is_category()
-			|| $query->is_tag()
-			|| $query->is_tax( 'post_format' );
+			|| ( $this->settings->disable_taxonomies && ( $query->is_category() || $query->is_tag() ) );
 	}
 
 	private function not_found( \WP_Query $query ): void {

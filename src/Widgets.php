@@ -21,7 +21,7 @@ final class Widgets {
 	public function names(): array {
 		return array_merge(
 			self::POSTS,
-			self::TERMS,
+			$this->settings->disable_taxonomies ? self::TERMS : array(),
 			$this->settings->disable_comments ? self::COMMENTS : array()
 		);
 	}
