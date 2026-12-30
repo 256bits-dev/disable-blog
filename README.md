@@ -8,9 +8,10 @@ flowchart TD
     Q -->|Page, media, home page| OK[Shown as usual]
     Q -->|Post, archive, author,<br/>or feed| N[404]
     Q -->|xmlrpc, trackback, links,<br/>post by email, comments| N
-    Q -->|REST API| L{Logged in?}
+    Q -->|REST API: posts, categories,<br/>tags, comments, users| L{Logged in?}
+    Q -->|REST API: the rest| OK
     L -->|Yes| OK
-    L -->|No| U[401]
+    L -->|No| N
 ```
 
 ## Installation
@@ -27,14 +28,14 @@ flowchart TD
 - Comments, trackbacks, and pingbacks
 - `xmlrpc.php`, `wp-trackback.php`, `wp-links-opml.php`, `wp-mail.php`, and `wp-comments-post.php`
 - The blogroll
-- The REST API for visitors who are not logged in
-- Feed, REST API, and oEmbed links in the page head
+- The blog's REST API routes, for visitors who are not logged in: posts, categories, tags, comments, and users (authors)
+- Feed links in the page head
 
-Pages, media, custom post types, and editor notes keep working. A home page that lists the latest posts stays up.
+Pages, media, custom post types, editor notes, and the rest of the REST API keep working. Logged-in users keep the whole REST API, with their usual permissions. A home page that lists the latest posts stays up.
 
 ## Before using it on a site
 
-- The whole REST API needs a logged-in user. Forms that use it for visitors, such as Contact Form 7, would stop working.
+- Anything that reads posts, categories, tags, comments, or users through the REST API as a visitor would stop working.
 - Apps that connect through XML-RPC would stop working.
 - Custom post types that use categories or tags lose those screens.
 - Blog blocks already placed on a page, such as Latest Posts, are not removed.
