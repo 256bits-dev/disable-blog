@@ -1,3 +1,5 @@
+![256bits Disable Blog: no posts, no comments, no feeds](https://raw.githubusercontent.com/neojp/disable-blog/main/.wordpress-org/banner-1544x500.png)
+
 # 256bits Disable Blog
 
 Turns off the WordPress blog. No settings screen, nothing written to the database. Deactivate it and everything comes back. Needs WordPress 6.1 and PHP 8.1, or later.
