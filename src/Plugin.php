@@ -18,6 +18,7 @@ final class Plugin {
 		return array(
 			new ContentTypes(),
 			new PublicPages(),
+			new MainQuery(),
 		);
 	}
 
