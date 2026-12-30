@@ -17,11 +17,14 @@
 | `Settings` | Read the constants from `wp-config.php` |
 | `ContentTypes` | Hide posts, categories, tags, and post formats |
 | `PublicPages` | Answer 404 for blog pages and feeds |
-| `MainQuery` | Keep posts out of the home page and of kept archives |
+| `MainQuery` | Keep posts out of the home page, searches, and kept archives |
+| `Feeds` | Answer feeds with a 404 before WordPress sends their headers |
+| `OldAddresses` | Stop redirects from the old address of a post |
+| `Embeds` | Hide embeds of the site's own posts |
 | `Blocks` | Make blog blocks print nothing |
 | `Widgets` | Remove the blog widgets |
 | `AuthorSitemap` | Remove the author sitemap |
-| `AuthorLinks` | Remove links to author pages |
+| `AuthorLinks` | Remove links to author pages, or point them to the home page |
 | `Comments` | Close all comments |
 | `PostComments` | Close comments on posts only, when a site keeps comments |
 | `CommentScreens` | Remove the comment screens from the admin |
@@ -42,6 +45,10 @@
 - Creating posts is denied only in the admin (`is_admin()`), because `post-new.php` ignores `show_ui`. Denying it everywhere would block the REST API for logged-in users too.
 - A category, tag, or author archive lists posts unless told otherwise, so `MainQuery` sets the types when a site keeps them.
 - An empty `post_type` means `post`. To find nothing, use a type that does not exist.
+- `?s=&post_type[]=post` lists every post, because WordPress drops the hidden type and searches with an empty one.
+- WordPress sends a feed's headers before `PublicPages` runs, and their date shows when the blog last changed. `Feeds` runs earlier.
+- `get_post_type( 0 )` means the post being shown, not "none".
+- On older WordPress versions, an address for a removed sitemap shows the home page with a 200.
 - Editor notes are stored as comments, so comment queries are left alone.
 
 ## Tests
@@ -58,6 +65,17 @@ composer test
 ```sh
 tests/check.sh http://example.local /hello-world/ /category/uncategorized/ /author/someone/
 ```
+
+`tests/playground.sh` does the same on a throwaway site made by [WordPress Playground](https://wordpress.github.io/wordpress-playground/), with content made to show each known leak. It needs Node.js, and nothing is installed or left behind.
+
+```sh
+tests/playground.sh 6.1 8.1        # WordPress version, PHP version
+tests/playground.sh 7.2 8.5 9401   # another port, to run two at once
+```
+
+The first run of a WordPress version downloads it. Don't start two first runs of the same version at once, they can break each other's download.
+
+Before raising or lowering `Requires at least`, run it on every version in the README table, and update the table.
 
 Also check while logged in: edit and save a page, upload an image, and open the Dashboard.
 
@@ -84,6 +102,7 @@ git push origin main v1.3.0
 ```mermaid
 flowchart LR
     T[Push a tag] --> U[Unit tests on<br/>PHP 8.1, 8.4 and 8.6] --> V{Tag matches<br/>the header?}
+    T --> P[Playground tests on<br/>WordPress 6.1, 6.8 and latest] --> V
     V -->|Yes| R[Release with notes<br/>and the install zip]
     V -->|No| X[Nothing is published]
 ```
