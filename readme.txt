@@ -4,7 +4,7 @@ Tags: disable blog, disable comments, disable posts, disable feeds, rest api
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,10 @@ Only the blog's routes are closed, and only for visitors who are not logged in. 
 A block that reads the site's own feed can show old titles for up to 12 hours, until its cache expires.
 
 == Changelog ==
+
+= 1.2.3 =
+* Tested with PHP 8.2, 8.4, and 8.6.
+* Added readme.txt, and removed the Update URI header, for the WordPress plugin directory.
 
 = 1.2.2 =
 * Requires WordPress 6.1.
