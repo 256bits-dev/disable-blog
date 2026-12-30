@@ -1,6 +1,6 @@
 # 256bits Disable Blog
 
-Turns off the WordPress blog. No settings screen, nothing written to the database. Deactivate it and everything comes back. PHP 8.1 or later.
+Turns off the WordPress blog. No settings screen, nothing written to the database. Deactivate it and everything comes back. Needs WordPress 6.1 and PHP 8.1, or later.
 
 ```mermaid
 flowchart TD
@@ -20,6 +20,29 @@ flowchart TD
 2. Activate **256bits Disable Blog**.
 3. Clear the page cache, if the site has one. Old blog pages can stay there.
 
+## Supported versions
+
+Each "Yes" is a full run of [the site test](docs/development.md#tests) on that combination, using version 1.2.2 of the plugin and the last WordPress update available in December 2026.
+
+| WordPress | PHP 8.1 | PHP 8.3 | PHP 8.5 |
+| --- | --- | --- | --- |
+| 7.2 | Yes | Yes | Yes |
+| 7.1 | Yes | Yes | Yes |
+| 7.0 | Yes | Yes | Yes |
+| 6.9 | Yes | Yes | Yes |
+| 6.8 | Yes | Yes | Yes |
+| 6.7 | Yes | Yes | Yes |
+| 6.6 | Yes | Yes | Yes |
+| 6.5 | Yes | Yes | Yes |
+| 6.4 | Yes | Yes | Yes |
+| 6.3 | Yes | Yes | Yes |
+| 6.2 | Yes | Yes | Yes |
+| 6.1 | Yes | Yes | Yes |
+| 6.0 and older | No | No | No |
+
+- WordPress 6.0 and older can't be supported: the Query Loop block still shows posts, because the filter that hides them was added in 6.1. WordPress refuses to activate the plugin there.
+- The development version of WordPress (7.3-alpha) also passed, on PHP 8.5.
+
 ## What it turns off
 
 - Posts, categories, tags, and post formats: public pages, admin screens, menus, search results, and sitemaps
@@ -29,7 +52,8 @@ flowchart TD
 - `xmlrpc.php`, `wp-trackback.php`, `wp-links-opml.php`, `wp-mail.php`, and `wp-comments-post.php`
 - The blogroll
 - The blog's REST API routes, for visitors who are not logged in: posts, categories, tags, comments, and users (authors)
-- Feed links in the page head, and author links in embed data
+- Feed links in the page head, and author links, which point to the home page
+- Attachment pages of images uploaded to a post, redirects from a post's old address, and embeds of the site's own posts
 - Blog blocks and widgets, such as Latest Posts: the blocks print nothing, the widgets are removed
 - Pings to other sites when a post is published
 
@@ -61,5 +85,6 @@ Posts, feeds, and XML-RPC have no setting. They are always off.
 - Apps that connect through XML-RPC would stop working.
 - WooCommerce reviews are comments, so they close unless comments are kept.
 - Custom post types that use categories or tags lose them unless taxonomies are kept.
+- An RSS block that reads the site's own feed can show old titles for up to 12 hours, until its cache expires.
 
 [Development](docs/development.md) covers the code and the tests.
