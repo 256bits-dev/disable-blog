@@ -100,7 +100,7 @@ Also check while logged in: edit and save a page, upload an image, and open the 
 This repository is the source. Sites keep a copy in `wp-content/plugins/256bits-disable-blog/`.
 
 ```sh
-rsync -a --delete 256bits-disable-blog.php README.md readme.txt LICENSE src /path/to/site/wp-content/plugins/256bits-disable-blog/
+rsync -a --delete 256bits-disable-blog.php index.php README.md readme.txt LICENSE src /path/to/site/wp-content/plugins/256bits-disable-blog/
 ```
 
 `--delete` removes files in the site's `src/` that are not here, so never edit that copy directly.
