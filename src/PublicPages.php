@@ -31,8 +31,13 @@ final class PublicPages {
 	private function is_blog_archive( \WP_Query $query ): bool {
 		return $query->is_date()
 			|| $query->is_tax( 'post_format' )
-			|| ( $this->settings->disable_authors && $query->is_author() )
+			|| ( $this->settings->disable_authors && $this->is_author_content( $query ) )
 			|| ( $this->settings->disable_taxonomies && ( $query->is_category() || $query->is_tag() ) );
+	}
+
+	// Older WordPress versions show the home page for a sitemap without a provider.
+	private function is_author_content( \WP_Query $query ): bool {
+		return $query->is_author() || 'users' === $query->get( 'sitemap' );
 	}
 
 	private function not_found( \WP_Query $query ): void {

@@ -26,6 +26,7 @@ final class PublicPagesTest extends TestCase {
 			'post'        => array( array( 'is_singular' => true, 'post_type' => 'post' ) ),
 			'date'        => array( array( 'is_date' => true ) ),
 			'author'      => array( array( 'is_author' => true ) ),
+			'author map'  => array( array( 'is_home' => true, 'vars' => array( 'sitemap' => 'users' ) ) ),
 			'category'    => array( array( 'is_category' => true ) ),
 			'tag'         => array( array( 'is_tag' => true ) ),
 			'post format' => array( array( 'is_tax' => true, 'taxonomy' => 'post_format' ) ),
