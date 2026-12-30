@@ -5,6 +5,7 @@ namespace _256bits\DisableBlog\Tests;
 use _256bits\DisableBlog\AuthorLinks;
 use _256bits\DisableBlog\Blocks;
 use _256bits\DisableBlog\MainQuery;
+use _256bits\DisableBlog\PostComments;
 use _256bits\DisableBlog\RestTypes;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -72,6 +73,16 @@ final class ListsTest extends TestCase {
 
 		$this->assertSame( 'blog-disabled', $blocks->query_vars( array( 'post_type' => 'post' ) )['post_type'] );
 		$this->assertSame( array( 'page' ), $blocks->query_vars( array( 'post_type' => 'page' ) )['post_type'] );
+	}
+
+	public function test_kept_comments_stay_closed_on_posts(): void {
+		$GLOBALS['types'] = array( 1 => 'post', 2 => 'page' );
+		$comments         = new PostComments();
+
+		$this->assertFalse( $comments->is_open( true, 1 ) );
+		$this->assertTrue( $comments->is_open( true, 2 ) );
+		$this->assertFalse( $comments->is_open( false, 2 ) );
+		$this->assertSame( array( 'page' ), $comments->recent_comments( array() )['post_type'] );
 	}
 
 	public function test_embeds_and_user_rows_do_not_link_to_an_author(): void {

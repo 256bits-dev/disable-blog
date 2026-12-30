@@ -4,7 +4,9 @@ namespace _256bits\DisableBlog;
 
 final class Endpoints {
 
-	private const SCRIPTS = array( 'xmlrpc.php', 'wp-trackback.php', 'wp-links-opml.php', 'wp-mail.php', 'wp-comments-post.php' );
+	private const SCRIPTS = array( 'xmlrpc.php', 'wp-trackback.php', 'wp-links-opml.php', 'wp-mail.php' );
+
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
 
 	public function register(): void {
 		add_action( 'init', array( $this, 'block' ), 0 );
@@ -26,6 +28,9 @@ final class Endpoints {
 	}
 
 	public function is_blocked( string $script_name ): bool {
-		return in_array( basename( $script_name ), self::SCRIPTS, true );
+		$script = basename( $script_name );
+
+		return in_array( $script, self::SCRIPTS, true )
+			|| ( $this->settings->disable_comments && 'wp-comments-post.php' === $script );
 	}
 }

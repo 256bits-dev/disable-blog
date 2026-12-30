@@ -14,6 +14,8 @@ final class Blocks {
 		'core/terms-query' => 'category',
 	);
 
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
+
 	public function register(): void {
 		add_filter( 'pre_render_block', array( $this, 'render' ), 10, 2 );
 		add_filter( 'query_loop_block_query_vars', array( $this, 'query_vars' ), PHP_INT_MAX );
@@ -33,7 +35,7 @@ final class Blocks {
 		$name = (string) ( $block['blockName'] ?? '' );
 
 		return in_array( $name, self::POSTS, true )
-			|| 'core/latest-comments' === $name
+			|| ( 'core/latest-comments' === $name && $this->settings->disable_comments )
 			|| ( isset( self::TERMS[ $name ] ) && $this->shows_disabled_terms( $name, (array) ( $block['attrs'] ?? array() ) ) );
 	}
 

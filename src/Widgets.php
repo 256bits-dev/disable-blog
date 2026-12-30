@@ -8,6 +8,8 @@ final class Widgets {
 	private const TERMS    = array( 'WP_Widget_Categories', 'WP_Widget_Tag_Cloud' );
 	private const COMMENTS = array( 'WP_Widget_Recent_Comments' );
 
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
+
 	public function register(): void {
 		add_action( 'widgets_init', array( $this, 'remove' ) );
 	}
@@ -20,7 +22,7 @@ final class Widgets {
 		return array_merge(
 			self::POSTS,
 			self::TERMS,
-			self::COMMENTS
+			$this->settings->disable_comments ? self::COMMENTS : array()
 		);
 	}
 }

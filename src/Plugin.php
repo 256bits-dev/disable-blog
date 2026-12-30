@@ -21,21 +21,23 @@ final class Plugin {
 			new ContentTypes(),
 			new PublicPages(),
 			new MainQuery(),
-			new Blocks(),
-			new Widgets(),
+			new Blocks( $this->settings ),
+			new Widgets( $this->settings ),
 		);
 	}
 
 	private function access(): array {
 		return array(
-			new Endpoints(),
-			new RestApi(),
+			new Endpoints( $this->settings ),
+			new RestApi( $this->settings ),
 			new RestTypes(),
 		);
 	}
 
 	private function comments(): array {
-		return array( new Comments(), new CommentScreens() );
+		return $this->settings->disable_comments
+			? array( new Comments(), new CommentScreens() )
+			: array( new PostComments() );
 	}
 
 	private function authors(): array {

@@ -4,7 +4,7 @@ namespace _256bits\DisableBlog;
 
 final class RestApi {
 
-	private const BLOG_ROUTES = '#^/wp/v2/(posts|categories|tags|comments|users)(/|$)#';
+	public function __construct( private readonly Settings $settings = new Settings() ) {}
 
 	public function register(): void {
 		// WordPress applies this on every request, after it knows who is logged in.
@@ -21,6 +21,14 @@ final class RestApi {
 	}
 
 	public function is_public( string $route ): bool {
-		return 1 !== preg_match( self::BLOG_ROUTES, $route );
+		return 1 !== preg_match( '#^/wp/v2/(' . implode( '|', $this->blog_routes() ) . ')(/|$)#', $route );
+	}
+
+	private function blog_routes(): array {
+		return array_merge(
+			array( 'posts', 'categories', 'tags' ),
+			$this->settings->disable_comments ? array( 'comments' ) : array(),
+			array( 'users' )
+		);
 	}
 }

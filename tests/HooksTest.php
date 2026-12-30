@@ -30,6 +30,17 @@ final class HooksTest extends TestCase {
 		$this->assertSame( array( 0, PHP_INT_MAX ), array_column( $GLOBALS['hooks']['init'], 1 ) );
 	}
 
+	public function test_kept_comments_only_close_on_posts(): void {
+		$GLOBALS['hooks'] = array();
+
+		( new Plugin( new Settings( disable_comments: false ) ) )->register();
+
+		$this->assertCount( 1, $GLOBALS['hooks']['comments_open'] );
+		$this->assertSame( 2, $GLOBALS['hooks']['comments_open'][0][2] );
+		$this->assertArrayNotHasKey( 'load-edit-comments.php', $GLOBALS['hooks'] );
+		$this->assertSame( '__return_false', $GLOBALS['hooks']['pings_open'][0][0] );
+	}
+
 	public function test_type_filters_receive_the_name(): void {
 		$this->assertSame( 2, $GLOBALS['hooks']['register_post_type_args'][0][2] );
 		$this->assertSame( 2, $GLOBALS['hooks']['register_taxonomy_args'][0][2] );
