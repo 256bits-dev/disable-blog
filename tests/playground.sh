@@ -27,10 +27,15 @@ start() {
 	trap stop EXIT
 }
 
-# The page is made by the last step of the blueprint, so the site is ready once it answers.
+# The page made last by playground-setup.php shows the WordPress version.
+version() {
+	curl -s --max-time 10 "$SITE/ready/" | grep -oE 'version-[0-9][0-9a-zA-Z.-]*' | head -1 || true
+}
+
+# While Playground starts it answers with redirects, so wait for the page's text and not its status.
 wait_until_ready() {
 	for _ in $(seq 90); do
-		if curl -sf -o /dev/null --max-time 10 "$SITE/blocks/"; then
+		if [[ -n "$(version)" ]]; then
 			return 0
 		fi
 		sleep 1
@@ -39,15 +44,64 @@ wait_until_ready() {
 	return 1
 }
 
-check_blocks() {
-	if curl -sf "$SITE/blocks/" | grep -q 'Hello world'; then
-		echo 'FAIL blog blocks show the post'
-		return 1
-	fi
-	echo 'ok   blog blocks show nothing'
+fail() {
+	printf 'FAIL %s\n' "$1"
+	FAILED=1
 }
 
+# WordPress can update itself, and then this would test the wrong version.
+check_version() {
+	local found
+	found="$(version)"
+	printf 'WordPress %s\n' "${found#version-}"
+	if [[ "$WP" =~ ^[0-9] && "$found." != "version-$WP."* && "$found" != "version-$WP-"* ]]; then
+		fail "expected WordPress $WP"
+	fi
+}
+
+# Fails when a page shows a post, a comment, or a link to the author page.
+check_hidden() {
+	local body found
+	body="$(curl -gsL --max-time 20 -- "$SITE$1")"
+	found="$(grep -oiE 'hello.world|/author/admin' <<< "${body//hello%20world/}" | sort -u | tr '\n' ' ' || true)"
+	if [[ -n "$found" ]]; then
+		fail "$1 shows: $found"
+	else
+		printf 'ok   nothing from the blog in %s\n' "$1"
+	fi
+}
+
+# A feed must be a plain 404: no redirect, and no header that shows when the blog changed.
+check_feed() {
+	local headers
+	headers="$(curl -s -D - -o /dev/null -H 'If-Modified-Since: Fri, 01 Jan 2100 00:00:00 GMT' -- "$SITE$1")"
+	if [[ "$headers" != *' 404 '* ]] || grep -qiE '^(etag|last-modified):' <<< "$headers"; then
+		fail "$1 is not a plain 404"
+	else
+		printf 'ok   plain 404 for %s\n' "$1"
+	fi
+}
+
+# Search must keep working for everything that is not a post.
+check_search() {
+	if curl -gsL --max-time 20 -- "$SITE/?s=commented" | grep -q '/commented/'; then
+		printf 'ok   search finds pages\n'
+	else
+		fail 'search does not find pages'
+	fi
+}
+
+FAILED=0
 start
 wait_until_ready
-check_blocks
-tests/check.sh "$SITE" /hello-world/ /category/uncategorized/ /author/admin/
+check_version
+for path in /blocks/ /commented/ /embedder/ /attached-image/ /hello-world/attached-image/ /old-hello/ '/?attachment=attached-image' \
+	'/?s=' '/?s=hel' '/?s=&post_type[]=post' '/search/hel/?post_type[]=post' '/?post_type[]=post'; do
+	check_hidden "$path"
+done
+check_search
+check_feed /feed/
+check_feed /comments/feed/
+check_feed /ready/feed/
+tests/check.sh "$SITE" /hello-world/ /category/uncategorized/ /author/admin/ /attached-image/ || FAILED=1
+exit "$FAILED"

@@ -1,10 +1,8 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"steps": [
+		{ "step": "defineWpConfigConsts", "consts": { "AUTOMATIC_UPDATER_DISABLED": true, "DISABLE_WP_CRON": true } },
 		{ "step": "activatePlugin", "pluginPath": "256bits-disable-blog/256bits-disable-blog.php" },
-		{
-			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', 2 ); $blocks = '<!-- wp:latest-posts /--><!-- wp:latest-comments /--><!-- wp:query {\"query\":{\"perPage\":3,\"postType\":\"post\",\"inherit\":false}} --><div class=\"wp-block-query\"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query -->'; wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Blocks', 'post_name' => 'blocks', 'post_content' => wp_slash( $blocks ) ) ); global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/%postname%/' ); flush_rewrite_rules();"
-		}
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/256bits-disable-blog/tests/playground-setup.php';" }
 	]
 }
