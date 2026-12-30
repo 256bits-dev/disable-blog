@@ -6,8 +6,8 @@
  * Version: 1.2.3
  * Requires at least: 6.1
  * Requires PHP: 8.1
- * Author: 256bits
- * Author URI: https://256bits.dev/
+ * Author: Joan Piedra (@neojp)
+ * Author URI: https://joan.dev/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: 256bits-disable-blog
