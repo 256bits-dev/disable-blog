@@ -105,6 +105,18 @@ rsync -a --delete 256bits-disable-blog.php README.md readme.txt src /path/to/sit
 
 `--delete` removes files in the site's `src/` that are not here, so never edit that copy directly.
 
+## Images for the plugin directory
+
+The icon and the banner are in `.wordpress-org/`. They are not part of the install zip.
+
+The banner is made from `docs/banner/banner.html`. To change it, edit that page and render both sizes from its folder, with Chromium and ImageMagick:
+
+```sh
+chrome-headless-shell --hide-scrollbars --allow-file-access-from-files --window-size=1544,500 \
+	--screenshot="$PWD/../../.wordpress-org/banner-1544x500.png" "file://$PWD/banner.html"
+convert ../../.wordpress-org/banner-1544x500.png -filter Lanczos -resize 772x250 -strip ../../.wordpress-org/banner-772x250.png
+```
+
 ## Releasing
 
 1. Change `Version` in `256bits-disable-blog.php`, and `Stable tag` and the changelog in `readme.txt`. Commit only that.
