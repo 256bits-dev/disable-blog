@@ -57,6 +57,9 @@ final class ListsTest extends TestCase {
 		return array(
 			array( 'core/latest-posts', array(), true ),
 			array( 'core/latest-comments', array(), true ),
+			array( 'core/comments', array(), true ),
+			array( 'core/post-comments', array(), true ),
+			array( 'core/comment-template', array(), true ),
 			array( 'core/categories', array(), true ),
 			array( 'core/categories', array( 'taxonomy' => 'genre' ), false ),
 			array( 'core/tag-cloud', array(), true ),

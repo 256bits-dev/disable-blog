@@ -7,6 +7,8 @@ final class Blocks {
 
 	private const POSTS = array( 'core/latest-posts', 'core/archives', 'core/calendar' );
 
+	private const COMMENTS = array( 'core/latest-comments', 'core/comments', 'core/post-comments', 'core/comment-template' );
+
 	// Each block with the taxonomy it shows when none is chosen.
 	private const TERMS = array(
 		'core/categories'  => 'category',
@@ -35,7 +37,7 @@ final class Blocks {
 		$name = (string) ( $block['blockName'] ?? '' );
 
 		return in_array( $name, self::POSTS, true )
-			|| ( 'core/latest-comments' === $name && $this->settings->disable_comments )
+			|| ( $this->settings->disable_comments && in_array( $name, self::COMMENTS, true ) )
 			|| ( isset( self::TERMS[ $name ] ) && $this->shows_disabled_terms( $name, (array) ( $block['attrs'] ?? array() ) ) );
 	}
 
