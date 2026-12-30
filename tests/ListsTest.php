@@ -66,6 +66,13 @@ final class ListsTest extends TestCase {
 		$this->assertSame( $is_blog ? '' : null, ( new Blocks() )->render( null, $block ) );
 	}
 
+	public function test_query_loop_skips_posts(): void {
+		$blocks = new Blocks();
+
+		$this->assertSame( 'blog-disabled', $blocks->query_vars( array( 'post_type' => 'post' ) )['post_type'] );
+		$this->assertSame( array( 'page' ), $blocks->query_vars( array( 'post_type' => 'page' ) )['post_type'] );
+	}
+
 	public function test_embeds_and_user_rows_do_not_link_to_an_author(): void {
 		$data = ( new AuthorLinks() )->embed_data( array( 'title' => 'T', 'author_name' => 'joan', 'author_url' => 'https://example.test/author/joan/' ) );
 

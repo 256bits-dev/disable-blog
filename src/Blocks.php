@@ -16,10 +16,17 @@ final class Blocks {
 
 	public function register(): void {
 		add_filter( 'pre_render_block', array( $this, 'render' ), 10, 2 );
+		add_filter( 'query_loop_block_query_vars', array( $this, 'query_vars' ), PHP_INT_MAX );
 	}
 
 	public function render( $content, $block ): mixed {
 		return $this->is_blog_block( (array) $block ) ? '' : $content;
+	}
+
+	public function query_vars( $vars ): array {
+		$types = array_diff( (array) ( $vars['post_type'] ?? 'post' ), array( 'post' ) );
+
+		return array_merge( (array) $vars, array( 'post_type' => $types ? array_values( $types ) : 'blog-disabled' ) );
 	}
 
 	public function is_blog_block( array $block ): bool {
