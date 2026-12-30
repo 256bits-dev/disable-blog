@@ -11,7 +11,7 @@ final class Plugin {
 	}
 
 	private function always(): array {
-		return array_merge( $this->content(), $this->access(), array( new AdminScreens(), new HeadLinks() ) );
+		return array_merge( $this->content(), $this->access(), array( new AdminScreens(), new Pings(), new HeadLinks() ) );
 	}
 
 	private function content(): array {

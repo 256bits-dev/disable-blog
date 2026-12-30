@@ -8,7 +8,6 @@ final class Comments {
 	public function register(): void {
 		add_action( 'init', array( $this, 'remove_support' ), PHP_INT_MAX );
 		add_filter( 'comments_open', '__return_false', 20 );
-		add_filter( 'pings_open', '__return_false', 20 );
 		add_filter( 'comments_array', '__return_empty_array' );
 		add_filter( 'get_comments_number', '__return_zero' );
 	}
