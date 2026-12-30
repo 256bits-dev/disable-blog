@@ -24,13 +24,14 @@ final class MainQuery {
 	}
 
 	private function lists_posts( \WP_Query $query ): bool {
-		return $query->is_home() || $query->is_category() || $query->is_tag();
+		return $query->is_home() || $query->is_category() || $query->is_tag() || $query->is_author();
 	}
 
 	private function types( \WP_Query $query ): array {
 		return match ( true ) {
 			$query->is_category() => $this->types_with( 'category' ),
 			$query->is_tag()      => $this->types_with( 'post_tag' ),
+			$query->is_author()   => get_post_types( array( 'public' => true, '_builtin' => false ) ),
 			default               => array(),
 		};
 	}

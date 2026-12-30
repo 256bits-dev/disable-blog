@@ -33,6 +33,7 @@ final class ListsTest extends TestCase {
 			'home with a mix'      => array( 'is_home', array( 'post', 'event' ), array( 'event' ) ),
 			'category'             => array( 'is_category', '', array( 'event' ) ),
 			'tag nobody else uses' => array( 'is_tag', '', 'blog-disabled' ),
+			'author'               => array( 'is_author', '', array( 'event' ) ),
 			'page'                 => array( 'is_page', '', '' ),
 		);
 	}

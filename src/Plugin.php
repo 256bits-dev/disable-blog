@@ -41,6 +41,8 @@ final class Plugin {
 	}
 
 	private function authors(): array {
-		return array( new AuthorSitemap(), new AuthorLinks() );
+		return $this->settings->disable_authors
+			? array( new AuthorSitemap(), new AuthorLinks() )
+			: array();
 	}
 }

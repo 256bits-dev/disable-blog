@@ -31,7 +31,7 @@ final class PublicPages {
 	private function is_blog_archive( \WP_Query $query ): bool {
 		return $query->is_date()
 			|| $query->is_tax( 'post_format' )
-			|| $query->is_author()
+			|| ( $this->settings->disable_authors && $query->is_author() )
 			|| ( $this->settings->disable_taxonomies && ( $query->is_category() || $query->is_tag() ) );
 	}
 

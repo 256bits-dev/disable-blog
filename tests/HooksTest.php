@@ -41,6 +41,15 @@ final class HooksTest extends TestCase {
 		$this->assertSame( '__return_false', $GLOBALS['hooks']['pings_open'][0][0] );
 	}
 
+	public function test_kept_authors_get_their_sitemap_and_links(): void {
+		$GLOBALS['hooks'] = array();
+
+		( new Plugin( new Settings( disable_authors: false ) ) )->register();
+
+		$this->assertArrayNotHasKey( 'wp_sitemaps_add_provider', $GLOBALS['hooks'] );
+		$this->assertArrayNotHasKey( 'user_row_actions', $GLOBALS['hooks'] );
+	}
+
 	public function test_type_filters_receive_the_name(): void {
 		$this->assertSame( 2, $GLOBALS['hooks']['register_post_type_args'][0][2] );
 		$this->assertSame( 2, $GLOBALS['hooks']['register_taxonomy_args'][0][2] );

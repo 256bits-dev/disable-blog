@@ -29,7 +29,7 @@ final class RestApi {
 			array( 'posts' ),
 			$this->settings->disable_taxonomies ? array( 'categories', 'tags' ) : array(),
 			$this->settings->disable_comments ? array( 'comments' ) : array(),
-			array( 'users' )
+			$this->settings->disable_authors ? array( 'users' ) : array()
 		);
 	}
 }
