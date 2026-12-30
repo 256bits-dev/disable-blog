@@ -16,7 +16,7 @@ flowchart TD
 
 ## Installation
 
-1. Download `256bits-disable-blog.zip` from the [latest release](https://github.com/256bits-dev/disable-blog/releases/latest), and upload it in Plugins > Add New.
+1. Download `256bits-disable-blog.zip` from the [latest release](https://github.com/neojp/disable-blog/releases/latest), and upload it in Plugins > Add New.
 2. Activate **256bits Disable Blog**.
 3. Clear the page cache, if the site has one. Old blog pages can stay there.
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: 256bits Disable Blog
- * Plugin URI: https://github.com/256bits-dev/disable-blog
+ * Plugin URI: https://github.com/neojp/disable-blog
  * Description: Turns off the blog: posts, categories, tags, comments, feeds and the endpoints around them.
  * Version: 1.2.2
  * Requires at least: 6.1
