@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks that a WordPress site has no public blog.
 # Usage: tests/check.sh <site URL> [post path] [category path] [author path]
+# Expects the default settings: no DISABLE_BLOG_DISABLE_* constant set to false.
 # The site is read as an anonymous visitor. Optional paths are expected to return 404.
 
 set -u

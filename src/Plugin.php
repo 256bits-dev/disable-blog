@@ -4,6 +4,8 @@ namespace _256bits\DisableBlog;
 
 final class Plugin {
 
+	public function __construct( private readonly Settings $settings ) {}
+
 	public function register(): void {
 		foreach ( array_merge( $this->always(), $this->comments(), $this->authors() ) as $part ) {
 			$part->register();

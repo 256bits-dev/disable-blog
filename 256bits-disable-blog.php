@@ -29,4 +29,4 @@ spl_autoload_register(
 );
 
 // Not on a hook: the filters must exist before WordPress registers its post types again at init 0.
-( new _256bits\DisableBlog\Plugin() )->register();
+( new _256bits\DisableBlog\Plugin( _256bits\DisableBlog\Settings::from_constants() ) )->register();

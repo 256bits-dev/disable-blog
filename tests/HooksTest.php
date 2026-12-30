@@ -3,6 +3,7 @@
 namespace _256bits\DisableBlog\Tests;
 
 use _256bits\DisableBlog\Plugin;
+use _256bits\DisableBlog\Settings;
 use PHPUnit\Framework\TestCase;
 
 final class HooksTest extends TestCase {
@@ -11,7 +12,7 @@ final class HooksTest extends TestCase {
 		$GLOBALS['hooks']   = array();
 		$GLOBALS['removed'] = array();
 
-		( new Plugin() )->register();
+		( new Plugin( new Settings() ) )->register();
 	}
 
 	public function test_hooks_whose_order_matters(): void {
