@@ -20,6 +20,7 @@ final class Plugin {
 			new PublicPages(),
 			new MainQuery(),
 			new Blocks(),
+			new Widgets(),
 		);
 	}
 
