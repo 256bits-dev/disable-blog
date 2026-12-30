@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php: ['8.1', '8.4', '8.6']
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,7 +32,9 @@ jobs:
       matrix:
         include:
           - { wp: '6.1', php: '8.1' }
+          - { wp: '6.4', php: '8.2' }
           - { wp: '6.8', php: '8.3' }
+          - { wp: '7.0', php: '8.4' }
           - { wp: 'latest', php: '8.5' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,9 +58,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check that the tag matches the version in the plugin header
+      - name: Check that the tag matches the version in the plugin header and readme.txt
         run: |
           grep -qxF " * Version: ${TAG#v}" 256bits-disable-blog.php
+          grep -qxF "Stable tag: ${TAG#v}" readme.txt
       - name: List the commits since the previous version
         run: |
           previous="$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)"
