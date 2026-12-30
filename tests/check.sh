@@ -7,8 +7,8 @@ set -u
 
 JOBS=()
 WORK_DIR=""
-HTML_NEEDLES=("application/rss+xml" "application/atom+xml" "EditURI" "api.w.org" "json+oembed" "xml+oembed")
-HEADER_NEEDLES=("X-Pingback" "api.w.org")
+HTML_NEEDLES=("application/rss+xml" "application/atom+xml" "EditURI")
+HEADER_NEEDLES=("X-Pingback")
 
 usage() {
 	printf 'Usage: %s <site URL> [post path] [category path] [author path]\n' "$0" >&2

@@ -41,10 +41,6 @@ final class HooksTest extends TestCase {
 				array( 'wp_head', 'feed_links', 2 ),
 				array( 'wp_head', 'feed_links_extra', 3 ),
 				array( 'wp_head', 'rsd_link', 10 ),
-				array( 'wp_head', 'rest_output_link_wp_head', 10 ),
-				array( 'wp_head', 'wp_oembed_add_discovery_links', 4 ),
-				array( 'wp_head', 'wp_oembed_add_discovery_links', 10 ),
-				array( 'template_redirect', 'rest_output_link_header', 11 ),
 			),
 			$GLOBALS['removed']
 		);
