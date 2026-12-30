@@ -96,8 +96,11 @@ build_jobs() {
 		/wp-sitemap-posts-post-1.xml /wp-sitemap-taxonomies-category-1.xml /wp-sitemap-users-1.xml \
 		/wp-links-opml.php /wp-trackback.php /wp-mail.php
 	add_job POST 404 /wp-comments-post.php
-	add_get_jobs 401 /wp-json/ /wp-json/wp/v2/users /wp-json/wp/v2/comments /wp-json/wp/v2/posts \
-		'/?rest_route=/wp/v2/users' "/wp-json/oembed/1.0/embed?url=${base}/"
+	add_get_jobs 404 /wp-json/wp/v2/users /wp-json/wp/v2/Users /wp-json/wp/v2/users/1 /wp-json/wp/v2/comments \
+		'/?rest_route=/wp/v2/users'
+	add_get_jobs 404 /wp-json/wp/v2/posts /wp-json/wp/v2/posts/1 /wp-json/wp/v2/categories /wp-json/wp/v2/tags
+	# The rest of the REST API stays open.
+	add_get_jobs 200 /wp-json/ /wp-json/wp/v2/pages /wp-json/wp/v2/media "/wp-json/oembed/1.0/embed?url=${base}/"
 	add_job POST '404|403' /xmlrpc.php
 	add_get_jobs 404 "$@"
 }

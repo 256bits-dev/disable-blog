@@ -33,26 +33,40 @@ final class AccessTest extends TestCase {
 		$this->assertSame( $blocked, ( new Endpoints() )->is_blocked( $script ) );
 	}
 
-	public function test_rest_keeps_an_earlier_error(): void {
-		$error = new \WP_Error( 'earlier' );
-
-		$this->assertSame( $error, ( new RestApi() )->require_login( $error ) );
+	public static function routes(): array {
+		return array(
+			array( '/wp/v2/posts', false ),
+			array( '/wp/v2/posts/(?P<id>[\d]+)', false ),
+			array( '/wp/v2/categories', false ),
+			array( '/wp/v2/tags', false ),
+			array( '/wp/v2/comments', false ),
+			array( '/wp/v2/users', false ),
+			array( '/wp/v2/users/(?P<id>[\d]+)', false ),
+			array( '/', true ),
+			array( '/wp/v2', true ),
+			array( '/wp/v2/pages', true ),
+			array( '/wp/v2/media/(?P<id>[\d]+)', true ),
+			array( '/oembed/1.0/embed', true ),
+			array( '/shop/v1/users', true ),
+			array( '/wp/v2/users-map', true ),
+		);
 	}
 
-	public function test_rest_lets_logged_in_users_through(): void {
+	#[DataProvider( 'routes' )]
+	public function test_only_blog_routes_are_hidden( string $route, bool $is_public ): void {
+		$this->assertSame( $is_public, ( new RestApi() )->is_public( $route ) );
+	}
+
+	public function test_visitors_do_not_get_blog_routes(): void {
+		$endpoints = array( '/wp/v2/posts' => array( 'a' ), '/wp/v2/pages' => array( 'b' ) );
+
+		$this->assertSame( array( '/wp/v2/pages' => array( 'b' ) ), ( new RestApi() )->hide_from_visitors( $endpoints ) );
+	}
+
+	public function test_logged_in_users_get_every_route(): void {
 		$GLOBALS['logged_in'] = true;
+		$endpoints            = array( '/wp/v2/posts' => array( 'a' ), '/wp/v2/pages' => array( 'b' ) );
 
-		$this->assertNull( ( new RestApi() )->require_login( null ) );
-		$this->assertTrue( ( new RestApi() )->require_login( true ) );
-	}
-
-	public function test_rest_rejects_anonymous_requests(): void {
-		foreach ( array( null, true ) as $result ) {
-			$error = ( new RestApi() )->require_login( $result );
-
-			$this->assertInstanceOf( \WP_Error::class, $error );
-			$this->assertSame( 'rest_login_required', $error->code );
-			$this->assertSame( array( 'status' => 401 ), $error->data );
-		}
+		$this->assertSame( $endpoints, ( new RestApi() )->hide_from_visitors( $endpoints ) );
 	}
 }

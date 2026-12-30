@@ -17,11 +17,9 @@ final class HooksTest extends TestCase {
 	public function test_hooks_whose_order_matters(): void {
 		$expected = array(
 			// Before redirect_canonical() at 10.
-			'template_redirect'          => 0,
-			// After rest_cookie_check_errors() at 100.
-			'rest_authentication_errors' => PHP_INT_MAX,
+			'template_redirect' => 0,
 			// After every post type has been registered.
-			'admin_menu'                 => PHP_INT_MAX,
+			'admin_menu'        => PHP_INT_MAX,
 		);
 
 		foreach ( $expected as $hook => $priority ) {

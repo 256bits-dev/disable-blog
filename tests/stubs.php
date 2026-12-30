@@ -25,19 +25,6 @@ function is_user_logged_in() {
 	return $GLOBALS['logged_in'] ?? false;
 }
 
-function is_wp_error( $thing ) {
-	return $thing instanceof WP_Error;
-}
-
-function __( $text ) {
-	return $text;
-}
-
-final class WP_Error {
-
-	public function __construct( public string $code = '', public string $message = '', public mixed $data = null ) {}
-}
-
 final class WP_Query {
 
 	public $is_feed       = false;

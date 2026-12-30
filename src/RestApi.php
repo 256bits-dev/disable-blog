@@ -4,18 +4,23 @@ namespace _256bits\DisableBlog;
 
 final class RestApi {
 
+	private const BLOG_ROUTES = '#^/wp/v2/(posts|categories|tags|comments|users)(/|$)#';
+
 	public function register(): void {
-		// After rest_cookie_check_errors() at 100, which logs out cookie requests without a nonce.
-		add_filter( 'rest_authentication_errors', array( $this, 'require_login' ), PHP_INT_MAX );
+		// WordPress applies this on every request, after it knows who is logged in.
+		add_filter( 'rest_endpoints', array( $this, 'hide_from_visitors' ) );
 	}
 
-	public function require_login( $result ): mixed {
-		if ( is_wp_error( $result ) || is_user_logged_in() ) {
-			return $result;
+	// WordPress answers 404 for a route that is not in the list.
+	public function hide_from_visitors( $endpoints ): array {
+		if ( is_user_logged_in() ) {
+			return (array) $endpoints;
 		}
 
-		$message = __( 'You must be logged in to use the REST API.', '256bits-disable-blog' );
+		return array_filter( (array) $endpoints, array( $this, 'is_public' ), ARRAY_FILTER_USE_KEY );
+	}
 
-		return new \WP_Error( 'rest_login_required', $message, array( 'status' => 401 ) );
+	public function is_public( string $route ): bool {
+		return 1 !== preg_match( self::BLOG_ROUTES, $route );
 	}
 }
