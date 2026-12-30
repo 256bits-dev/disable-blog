@@ -3,6 +3,7 @@
 namespace _256bits\DisableBlog\Tests;
 
 use _256bits\DisableBlog\AuthorLinks;
+use _256bits\DisableBlog\Blocks;
 use _256bits\DisableBlog\MainQuery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -41,6 +42,28 @@ final class ListsTest extends TestCase {
 		$GLOBALS['is_admin'] = true;
 
 		$this->assertSame( 'post', $this->type_after( 'is_home', 'post' ) );
+	}
+
+	public static function blocks(): array {
+		return array(
+			array( 'core/latest-posts', array(), true ),
+			array( 'core/latest-comments', array(), true ),
+			array( 'core/categories', array(), true ),
+			array( 'core/categories', array( 'taxonomy' => 'genre' ), false ),
+			array( 'core/tag-cloud', array(), true ),
+			array( 'core/terms-query', array( 'termQuery' => array( 'taxonomy' => 'genre' ) ), false ),
+			array( 'core/terms-query', array( 'termQuery' => array( 'taxonomy' => 'post_tag' ) ), true ),
+			array( 'core/paragraph', array(), false ),
+			array( null, array(), false ),
+		);
+	}
+
+	#[DataProvider( 'blocks' )]
+	public function test_only_blog_blocks_print_nothing( ?string $name, array $attrs, bool $is_blog ): void {
+		$block = array( 'blockName' => $name, 'attrs' => $attrs );
+
+		$this->assertSame( $is_blog, ( new Blocks() )->is_blog_block( $block ) );
+		$this->assertSame( $is_blog ? '' : null, ( new Blocks() )->render( null, $block ) );
 	}
 
 	public function test_embeds_and_user_rows_do_not_link_to_an_author(): void {

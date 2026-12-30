@@ -19,6 +19,7 @@ final class Plugin {
 			new ContentTypes(),
 			new PublicPages(),
 			new MainQuery(),
+			new Blocks(),
 		);
 	}
 
