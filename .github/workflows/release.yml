@@ -1,0 +1,50 @@
+# Pushing a tag such as v1.3.0 runs the tests and publishes a release with the install zip.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.4', '8.6']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check that the tag matches the version in the plugin header
+        run: |
+          grep -qxF " * Version: ${TAG#v}" 256bits-disable-blog.php
+      - name: List the commits since the previous version
+        run: |
+          previous="$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)"
+          git log --reverse --format='- %s' "${previous:+$previous..}$TAG" > notes.md
+      - run: tools/build-zip.sh "$TAG" 256bits-disable-blog.zip
+      - run: gh release create "$TAG" 256bits-disable-blog.zip --verify-tag --title "$TAG" --notes-file notes.md
