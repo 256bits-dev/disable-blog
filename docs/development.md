@@ -130,9 +130,12 @@ git push origin main v1.3.0
 ```mermaid
 flowchart LR
     T[Push a tag] --> U[Unit tests on<br/>PHP 8.1 to 8.6] --> V{Tag matches the header<br/>and readme.txt?}
+    T --> K[Plugin Check, the tool<br/>WordPress.org uses] --> V
     T --> P[Playground tests on<br/>five WordPress versions] --> V
     V -->|Yes| R[Release with notes<br/>and the install zip]
     V -->|No| X[Nothing is published]
 ```
+
+Plugin Check fails when `Tested up to` is older than the current WordPress version, so update it first.
 
 The notes are the commit messages since the previous version, so write those for people who use the plugin.
