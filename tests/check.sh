@@ -145,6 +145,18 @@ homepage_results() {
 	done
 }
 
+# An author link in the embed data would show a login name.
+embed_result() {
+	local base="$1" author_url
+	author_url="$(curl -s --max-time 20 -- "$(add_nocache "$base/wp-json/oembed/1.0/embed?url=$base/")" \
+		| sed -n 's/.*"author_url":"\([^"]*\)".*/\1/p' | tr -d '\\')"
+	if [[ "${author_url%/}" == "$base" ]]; then
+		printf 'ok   embed data without an author link\n'
+	else
+		printf 'FAIL embed data has author_url "%s"\n' "$author_url"
+	fi
+}
+
 # Prints every result line, then the summary. Returns 1 when anything failed.
 print_report() {
 	local line passed=0 failed=0
@@ -170,7 +182,7 @@ main() {
 	trap 'rm -rf -- "$WORK_DIR"' EXIT
 	build_jobs "$base" "$@"
 	local -a lines=()
-	mapfile -t lines < <(collect_results "$base"; homepage_results "$base")
+	mapfile -t lines < <(collect_results "$base"; homepage_results "$base"; embed_result "$base")
 	print_report "${lines[@]}"
 }
 

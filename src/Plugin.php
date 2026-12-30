@@ -33,6 +33,6 @@ final class Plugin {
 	}
 
 	private function authors(): array {
-		return array( new AuthorSitemap() );
+		return array( new AuthorSitemap(), new AuthorLinks() );
 	}
 }
