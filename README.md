@@ -22,25 +22,29 @@ flowchart TD
 
 ## Supported versions
 
-Each "Yes" is a full run of [the site test](docs/development.md#tests) on that combination, using version 1.2.2 of the plugin and the last WordPress update available in December 2026.
+- **WordPress:** 6.1 to 7.2
+- **PHP:** 8.1 to 8.6. That is every version [php.net supports](https://www.php.net/supported-versions.php) (8.2 to 8.6 in December 2026), plus 8.1.
 
-| WordPress | PHP 8.1 | PHP 8.3 | PHP 8.5 |
-| --- | --- | --- | --- |
-| 7.2 | Yes | Yes | Yes |
-| 7.1 | Yes | Yes | Yes |
-| 7.0 | Yes | Yes | Yes |
-| 6.9 | Yes | Yes | Yes |
-| 6.8 | Yes | Yes | Yes |
-| 6.7 | Yes | Yes | Yes |
-| 6.6 | Yes | Yes | Yes |
-| 6.5 | Yes | Yes | Yes |
-| 6.4 | Yes | Yes | Yes |
-| 6.3 | Yes | Yes | Yes |
-| 6.2 | Yes | Yes | Yes |
-| 6.1 | Yes | Yes | Yes |
-| 6.0 and older | No | No | No |
+Each "Yes" is a full run of [the site test](docs/development.md#tests) on that combination, using the last WordPress update available in December 2026.
+
+| WordPress | PHP 8.1 | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 | PHP 8.6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7.2 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 7.1 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 7.0 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.9 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.8 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.7 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.6 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.5 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.4 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.3 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.2 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.1 | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6.0 and older | No | No | No | No | No | No |
 
 - WordPress 6.0 and older can't be supported: the Query Loop block still shows posts, because the filter that hides them was added in 6.1. WordPress refuses to activate the plugin there.
+- "Yes" is about the plugin. Older WordPress versions log many notices of their own on PHP 8.6.
 - The development version of WordPress (7.3-alpha) also passed, on PHP 8.5.
 
 ## What it turns off

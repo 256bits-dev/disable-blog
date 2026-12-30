@@ -35,6 +35,20 @@
 | `RestTypes` | Hide the post type itself, and comments on posts, from visitors |
 | `HeadLinks` | Remove links to feeds |
 
+## Supported versions
+
+WordPress 6.1 to 7.2, and PHP 8.1 to 8.6. The README has the table of what was tested.
+
+| Where | WordPress minimum | WordPress tested | PHP minimum |
+| --- | --- | --- | --- |
+| `256bits-disable-blog.php` | `Requires at least` | | `Requires PHP` |
+| `readme.txt` | `Requires at least` | `Tested up to` | `Requires PHP` |
+| `README.md` | The table | The table | The table |
+
+- WordPress blocks activation below the two minimums. `Tested up to` blocks nothing, it is what the plugin directory shows.
+- When a new WordPress version comes out, run `tests/playground.sh` on it, then update `Tested up to` and the table.
+- When php.net drops a PHP version, the plugin can keep it for as long as the tests pass.
+
 ## Easy to get wrong
 
 - Hiding the `post` type is not enough, WordPress still answers its address. `PublicPages` is needed too.
@@ -75,6 +89,8 @@ tests/playground.sh 7.2 8.5 9401   # another port, to run two at once
 
 The first run of a WordPress version downloads it. Don't start two first runs of the same version at once, they can break each other's download.
 
+Playground has no PHP 8.6 yet, so that version was tested with the official `wordpress:php8.6-apache` Docker image.
+
 Before raising or lowering `Requires at least`, run it on every version in the README table, and update the table.
 
 Also check while logged in: edit and save a page, upload an image, and open the Dashboard.
@@ -84,14 +100,14 @@ Also check while logged in: edit and save a page, upload an image, and open the 
 This repository is the source. Sites keep a copy in `wp-content/plugins/256bits-disable-blog/`.
 
 ```sh
-rsync -a --delete 256bits-disable-blog.php README.md src /path/to/site/wp-content/plugins/256bits-disable-blog/
+rsync -a --delete 256bits-disable-blog.php README.md readme.txt src /path/to/site/wp-content/plugins/256bits-disable-blog/
 ```
 
 `--delete` removes files in the site's `src/` that are not here, so never edit that copy directly.
 
 ## Releasing
 
-1. Change `Version` in `256bits-disable-blog.php`, and commit only that.
+1. Change `Version` in `256bits-disable-blog.php`, and `Stable tag` and the changelog in `readme.txt`. Commit only that.
 2. Tag that commit and push both. The tag is the version with a `v`.
 
 ```sh
@@ -101,8 +117,8 @@ git push origin main v1.3.0
 
 ```mermaid
 flowchart LR
-    T[Push a tag] --> U[Unit tests on<br/>PHP 8.1, 8.4 and 8.6] --> V{Tag matches<br/>the header?}
-    T --> P[Playground tests on<br/>WordPress 6.1, 6.8 and latest] --> V
+    T[Push a tag] --> U[Unit tests on<br/>PHP 8.1 to 8.6] --> V{Tag matches the header<br/>and readme.txt?}
+    T --> P[Playground tests on<br/>five WordPress versions] --> V
     V -->|Yes| R[Release with notes<br/>and the install zip]
     V -->|No| X[Nothing is published]
 ```
