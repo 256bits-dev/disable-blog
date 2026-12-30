@@ -35,10 +35,31 @@ flowchart TD
 
 Pages, media, custom post types, editor notes, and the rest of the REST API keep working. Logged-in users keep the whole REST API, with their usual permissions. A home page that lists the latest posts stays up, but empty.
 
+## Settings
+
+Everything above is off by default. To keep one part, set its constant to `false` in `wp-config.php`:
+
+```php
+define( 'DISABLE_BLOG_DISABLE_COMMENTS', false );
+define( 'DISABLE_BLOG_DISABLE_TAXONOMIES', false );
+define( 'DISABLE_BLOG_DISABLE_AUTHORS', false );
+```
+
+| Constant | Set to `false` to keep | Still off |
+| --- | --- | --- |
+| `DISABLE_BLOG_DISABLE_COMMENTS` | Comments on pages and custom post types, such as WooCommerce reviews | Comments on posts, trackbacks, and pingbacks |
+| `DISABLE_BLOG_DISABLE_TAXONOMIES` | Categories and tags for custom post types: screens, archives, and sitemaps | Posts in those archives, and post formats |
+| `DISABLE_BLOG_DISABLE_AUTHORS` | Author pages, listing public custom post types, and the author sitemap | Posts on those pages |
+
+Each one also opens its REST API routes to visitors again. For authors, that includes the list of users, which can show login names.
+
+Posts, feeds, and XML-RPC have no setting. They are always off.
+
 ## Before using it on a site
 
 - Anything that reads posts, categories, tags, comments, or users through the REST API as a visitor would stop working.
 - Apps that connect through XML-RPC would stop working.
-- Custom post types that use categories or tags lose those screens.
+- WooCommerce reviews are comments, so they close unless comments are kept.
+- Custom post types that use categories or tags lose them unless taxonomies are kept.
 
 [Development](docs/development.md) covers the code and the tests.
